@@ -1,0 +1,121 @@
+{
+    "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+    "blocks": [
+        {
+            "type": "prompt",
+            "alignment": "left",
+            "segments": [
+                {
+                    "properties": {
+                        "template": " {{ .Name }} "
+                    },
+                    "leading_diamond": "\u256d\u2500\ue0b6",
+                    "foreground": "#ffffff",
+                    "background": "#0077c2",
+                    "type": "shell",
+                    "style": "diamond"
+                },
+                {
+                    "properties": {
+                        "root_icon": "\uf292",
+                        "template": "<parentBackground>\ue0b0</> \uf0e7 "
+                    },
+                    "foreground": "#FFFB38",
+                    "background": "#ef5350",
+                    "type": "root",
+                    "style": "diamond"
+                },
+                {
+                    "properties": {
+                        "style": "full",
+                        "template": " {{ .Path }} "
+                    },
+                    "foreground": "#E4E4E4",
+                    "powerline_symbol": "\ue0b0",
+                    "background": "#444444",
+                    "type": "path",
+                    "style": "powerline"
+                },
+                {
+                    "properties": {
+                        "branch_icon": "\ue725 ",
+                        "fetch_status": true,
+                        "fetch_upstream_icon": true,
+                        "template": " {{ .HEAD }} {{ if .Working.Changed }}{{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}<#ef5350> \uf046 {{ .Staging.String }}</>{{ end }} "
+                    },
+                    "foreground": "#011627",
+                    "powerline_symbol": "\ue0b0",
+                    "background": "#FFFB38",
+                    "type": "git",
+                    "style": "powerline",
+                    "background_templates": [
+                        "{{ if or (.Working.Changed) (.Staging.Changed) }}#ffeb95{{ end }}",
+                        "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#c5e478{{ end }}",
+                        "{{ if gt .Ahead 0 }}#C792EA{{ end }}",
+                        "{{ if gt .Behind 0 }}#C792EA{{ end }}"
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "prompt",
+            "alignment": "right",
+            "segments": [
+                {
+                    "properties": {
+                        "fetch_package_manager": true,
+                        "npm_icon": " <#cc3a3a>\ue5fa</> ",
+                        "template": "\ue718 {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }}",
+                        "yarn_icon": " <#348cba>\uf61a</>"
+                    },
+                    "leading_diamond": " \ue0b6",
+                    "trailing_diamond": "\ue0b4",
+                    "foreground": "#3C873A",
+                    "background": "#303030",
+                    "type": "node",
+                    "style": "diamond"
+                },
+                {
+                    "properties": {
+                        "template": " \uf5ef {{ .CurrentDate | date .Format }} "
+                    },
+                    "leading_diamond": " \ue0b6",
+                    "trailing_diamond": "\ue0b4",
+                    "foreground": "#ffffff",
+                    "background": "#40c4ff",
+                    "type": "time",
+                    "style": "diamond",
+                    "invert_powerline": true
+                }
+            ]
+        },
+        {
+            "type": "prompt",
+            "alignment": "left",
+            "segments": [
+                {
+                    "properties": {
+                        "template": "\u2570\u2500"
+                    },
+                    "foreground": "#21c7c7",
+                    "type": "text",
+                    "style": "plain"
+                },
+                {
+                    "properties": {
+                        "always_enabled": true,
+                        "template": "❯{{ if gt .Code 0 }}\uf00d{{ else }}\uf42e{{ end }} "
+                    },
+                    "foreground": "#e0f8ff",
+                    "type": "exit",
+                    "style": "plain",
+                    "foreground_templates": [
+                        "{{ if gt .Code 0 }}#ef5350{{ end }}"
+                    ]
+                }
+            ],
+            "newline": true
+        }
+    ],
+    "version": 3
+}

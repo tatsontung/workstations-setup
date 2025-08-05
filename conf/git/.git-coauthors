@@ -1,0 +1,12 @@
+{
+    "coauthors": {
+        "tng": {
+            "name": "example nguyen",
+            "email": "example.nguyen@gmail.com"
+        },
+        "qng": {
+            "name": "Quan Nguyen",
+            "email": "bob@findmypast.com"
+        }
+    }
+}
