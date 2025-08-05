@@ -1,4 +1,4 @@
-FROM debian:buster
+FROM debian:trixie
 
 # Update base system
 ENV TZ=Europe/Paris

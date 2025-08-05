@@ -3,23 +3,16 @@
 Once cloning this repo, use those scripts to match your distros or os
 Warning : be carefull with the proxy configuration
 
-## Debian && Ubuntu spec
+## Linux based distros
 
 ```bash
-./ubuntu.sh
-./debian.sh
-```
-
-## Archlinux
-
-```bash
-./archlinux.sh
+./unix/boot.sh
 ```
 
 ## Window 10
 
 ```bash
-./window10.bat
+./win/install.ps1
 ```
 
 ## Mac OSX
